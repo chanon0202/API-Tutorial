@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Api</title>
+    <style>
+        body {
+            font-family: sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding-top: 50px;
+            background-color: #f0f2f5;
+        }
+
+        .user-card {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-sizing: 0 4px 6px rgba(0,0,0,0.1);
+            text-align: center;
+            width: 300px;
+        }
+
+        img {
+            border-radius: 50%;
+            border: 3px solid #3b82f6;
+        }
+
+        button {
+            margin-top: 20px;
+            padding: 10px 20px;
+            background-color: #3b82f6;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        button:hover {background-color: #2563eb;}
+    </style>
+</head>
+<body>
+    <div id="result" class="user-card">
+        <p>กำลังโหลด....</p>
+    </div>
+
+
+    <button onclick="fetchUser()">สุ่มผู้ใช้ใหม่</button>
+    <script>
+        async function fetchUser() {
+            
+            const url = 'https://randomuser.me/api/';
+
+            try {
+                const response = await fetch(url);
+
+                const data = await response.json();
+            
+                console.log(data);
+
+                const user = data.results[0];
+
+                displayUser(user);
+            } catch (error) {
+                console.error('เกิดข้อผิดพลาด:', error);
+            }
+        }
+
+        function displayUser(user) {
+            const resultDiv = document.getElementById('result');
+
+            const html = `
+                <img src="${user.picture.large}" alt="">
+                <h2>${user.name.first} ${user.name.last}</h2>
+                <p>${user.email}</p>
+                <p>${user.location.city}${user.location.country}</p>
+            `;
+
+            resultDiv.innerHTML = html;
+        }
+
+        fetchUser();
+    </script>
+</body>
+</html>
